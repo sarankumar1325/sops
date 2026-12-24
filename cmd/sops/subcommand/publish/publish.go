@@ -107,11 +107,16 @@ func Run(opts Opts) error {
 			}
 
 			tree.Metadata = sops.Metadata{
-				KeyGroups:         conf.KeyGroups,
-				UnencryptedSuffix: conf.UnencryptedSuffix,
-				EncryptedSuffix:   conf.EncryptedSuffix,
-				Version:           version.Version,
-				ShamirThreshold:   conf.ShamirThreshold,
+				KeyGroups:               conf.KeyGroups,
+				UnencryptedSuffix:       conf.UnencryptedSuffix,
+				EncryptedSuffix:         conf.EncryptedSuffix,
+				UnencryptedRegex:        conf.UnencryptedRegex,
+				EncryptedRegex:          conf.EncryptedRegex,
+				UnencryptedCommentRegex: conf.UnencryptedCommentRegex,
+				EncryptedCommentRegex:   conf.EncryptedCommentRegex,
+				MACOnlyEncrypted:        conf.MACOnlyEncrypted,
+				Version:                 version.Version,
+				ShamirThreshold:         conf.ShamirThreshold,
 			}
 
 			dataKey, errs := tree.GenerateDataKeyWithKeyServices(opts.KeyServices)
